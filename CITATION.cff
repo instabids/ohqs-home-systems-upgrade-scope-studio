@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use ohqs-home-systems-upgrade-scope-studio in your software, documentation, or research, please cite it using this metadata."
+title: "OHQS Home Systems Upgrade Scope Studio (Mini-Split, Tankless, Sump Pump & Rewire)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/instabids/ohqs-home-systems-upgrade-scope-studio"
+url: "https://instabids.github.io/ohqs-home-systems-upgrade-scope-studio/"
+authors:
+  - name: "InstaBids Labs, Inc."
+    website: "https://instabids.ai"
+keywords:
+  - open-home-quote-standard
+  - mini-split
+  - tankless-water-heater
+  - sump-pump
+  - electrical-rewire
+  - civic-tech

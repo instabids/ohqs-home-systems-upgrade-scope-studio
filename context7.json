@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "OHQS Home Systems Upgrade Scope Studio",
+  "description": "Zero-dependency, zero-cookie, zero-fetch client-side Home Systems Upgrade Studio for Mini-Split HVAC, Tankless Water Heaters, Sump Pumps & Whole-House Rewire powered by OHQS v1.16.0 (91/91 published adaptive trade packs, 89 5-module packs, and 77 flagship municipal .gov permit overlays across 45 U.S. states + DC / 63 cities) with strict §3.5 closed-panel/dry-footing safety and 1-tap Send to Any Contractor exports.",
+  "folders": ["site", "scripts", "tests"],
+  "excludeFolders": [".git", ".github"],
+  "rules": [
+    "Keep all DOM rendering strictly textContent/createElement based with zero innerHTML.",
+    "Never use localStorage, sessionStorage, cookies, or network fetch() calls.",
+    "Never instruct homeowners to open electrical panel doors or step into standing water; never invent dollar prices.",
+    "Include rel=\"nofollow noopener noreferrer\" on all links to instabids.ai."
+  ]
+}

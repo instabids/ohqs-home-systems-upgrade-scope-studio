@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate OHQS v1.16.0 bundle, widened §3.5 safety, DOM safety & links
+        run: python3 tests/validate_systems_studio.py
+      - name: Verify JS syntax via Node vm.Script
+        run: |
+          node -e '
+            const fs = require("fs"), vm = require("vm");
+            new vm.Script(fs.readFileSync("site/systems-data.js", "utf8"), { filename: "site/systems-data.js" });
+            const html = fs.readFileSync("site/index.html", "utf8");
+            const scripts = [...html.matchAll(/<script(?![^>]*ld\+json|[^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)];
+            if (!scripts.length) throw new Error("No inline script");
+            for (const m of scripts) new vm.Script(m[1], { filename: "site/index.html" });
+            console.log("SYSTEMS_JS_SYNTAX_OK");
+          '
