@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-home-systems-upgrade-scope-studio bundled OHQS v1.16.0 data (91/89/77), Wave 24 packs, widened §3.5 safety, DOM safety, and link hygiene."""
+"""Validate ohqs-home-systems-upgrade-scope-studio bundled OHQS v1.17.0 data (95/93/77), Wave 24 packs, widened §3.5 safety, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -58,8 +58,8 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert bundle["ohqs_version"] == "1.16.0"
-    assert len(trades) == 91, f"Expected 91 published trades, got {len(trades)}"
+    assert bundle["ohqs_version"] == "1.17.0"
+    assert len(trades) == 95, f"Expected 95 published trades, got {len(trades)}"
     trade_ids = {t["pack_id"] for t in trades}
     assert REQUIRED_WAVE24_PACKS.issubset(trade_ids), f"Missing Wave 24 packs: {REQUIRED_WAVE24_PACKS - trade_ids}"
     assert REQUIRED_COMPANION_PACKS.issubset(trade_ids), f"Missing companion packs: {REQUIRED_COMPANION_PACKS - trade_ids}"
@@ -69,7 +69,7 @@ def main() -> None:
         assert t["permit_relevance"] in {"none", "conditional", "typical"}
 
     five_mod = [t for t in trades if t["has_five_module"]]
-    assert len(five_mod) == 89, f"Expected 89 5-module packs, got {len(five_mod)}"
+    assert len(five_mod) == 93, f"Expected 93 5-module packs, got {len(five_mod)}"
     for t in five_mod:
         assert len(t["scope_items"]) > 0 and len(t["exclusions"]) > 0
 

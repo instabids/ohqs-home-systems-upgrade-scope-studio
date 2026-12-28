@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate OHQS v1.16.0 bundle, widened §3.5 safety, DOM safety & links
+      - name: Validate OHQS v1.17.0 bundle, widened §3.5 safety, DOM safety & links
         run: python3 tests/validate_systems_studio.py
       - name: Verify JS syntax via Node vm.Script
         run: |
